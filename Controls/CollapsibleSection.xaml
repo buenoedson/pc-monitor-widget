@@ -1,0 +1,91 @@
+<UserControl x:Class="PCMonitorWidget.Controls.CollapsibleSection"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:PCMonitorWidget.Controls"
+             Margin="0,2,0,2">
+    <StackPanel>
+        <Border x:Name="HeaderBorder"
+                CornerRadius="6"
+                Padding="6,4,6,4"
+                MouseLeftButtonDown="HeaderBorder_MouseLeftButtonDown">
+            <Border.Style>
+                <Style TargetType="Border">
+                    <Setter Property="Background" Value="#991a1d27" />
+                    <Style.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Background" Value="#CC232736" />
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </Border.Style>
+
+            <StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock x:Name="LblArrow"
+                               Grid.Column="0"
+                               Text="▸"
+                               Foreground="#64748b"
+                               FontSize="11"
+                               FontWeight="Bold"
+                               VerticalAlignment="Center"
+                               Margin="0,0,6,0" />
+
+                    <TextBlock x:Name="LblBadge"
+                               Grid.Column="1"
+                               Text=" CPU "
+                               Foreground="#38bdf8"
+                               FontSize="10"
+                               FontWeight="ExtraBold"
+                               VerticalAlignment="Center"
+                               Margin="0,0,6,0" />
+
+                    <TextBlock x:Name="LblMain"
+                               Grid.Column="2"
+                               Text=""
+                               Foreground="#e2e8f0"
+                               FontSize="11"
+                               FontWeight="Medium"
+                               VerticalAlignment="Center"
+                               TextTrimming="CharacterEllipsis"
+                               Margin="0,0,6,0" />
+
+                    <TextBlock x:Name="LblTemp"
+                               Grid.Column="3"
+                               Text=""
+                               Foreground="#10b981"
+                               FontSize="11"
+                               FontWeight="SemiBold"
+                               VerticalAlignment="Center"
+                               Margin="0,0,6,0"
+                               Visibility="Collapsed" />
+
+                    <TextBlock x:Name="LblPercent"
+                               Grid.Column="4"
+                               Text=""
+                               Foreground="#f8fafc"
+                               FontSize="12"
+                               FontWeight="Bold"
+                               FontFamily="Consolas, Courier New, monospace"
+                               VerticalAlignment="Center" />
+                </Grid>
+
+                <Grid Margin="0,4,0,0">
+                    <local:SparklineControl x:Name="Sparkline" Visibility="Collapsed" />
+                    <local:ModernProgressBar x:Name="ProgressBar" Visibility="Visible" />
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <StackPanel x:Name="BodyContainer"
+                    Margin="10,6,6,6"
+                    Visibility="Collapsed" />
+    </StackPanel>
+</UserControl>

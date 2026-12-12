@@ -1,0 +1,14 @@
+<UserControl x:Class="PCMonitorWidget.Controls.ProcessListControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Margin="0,4,0,4">
+    <StackPanel>
+        <TextBlock x:Name="LblHeader"
+                   Text="TOP 5 PROCESSOS · CPU"
+                   Foreground="#38bdf8"
+                   FontSize="10"
+                   FontWeight="Bold"
+                   Margin="0,0,0,3" />
+        <StackPanel x:Name="RowsPanel" />
+    </StackPanel>
+</UserControl>

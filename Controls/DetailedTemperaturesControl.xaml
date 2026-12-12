@@ -1,0 +1,29 @@
+<UserControl x:Class="PCMonitorWidget.Controls.DetailedTemperaturesControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Margin="0,4,0,4">
+    <StackPanel>
+        <Border x:Name="LhmBanner"
+                Background="#1Af59e0b"
+                BorderBrush="#4Df59e0b"
+                BorderThickness="1"
+                CornerRadius="6"
+                Padding="8,6"
+                Margin="0,0,0,6">
+            <StackPanel>
+                <TextBlock Text="💡 Monitoramento Estendido (LHM)"
+                           Foreground="#f59e0b"
+                           FontSize="10"
+                           FontWeight="Bold"
+                           Margin="0,0,0,2" />
+                <TextBlock x:Name="LblLhmHint"
+                           Text="Para ler temperaturas individuais dos núcleos da CPU, VRM da placa-mãe e SMART dos discos, inicie o LibreHardwareMonitor e ative Options &gt; Remote Web Server &gt; Run (porta 8085)."
+                           Foreground="#94a3b8"
+                           FontSize="9"
+                           TextWrapping="Wrap" />
+            </StackPanel>
+        </Border>
+
+        <StackPanel x:Name="SensorsPanel" />
+    </StackPanel>
+</UserControl>
